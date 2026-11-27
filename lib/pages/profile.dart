@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../colors.dart';
+import 'catalog.dart';
 
 class ProfilePage extends StatelessWidget {
   const ProfilePage({super.key});
@@ -69,6 +70,15 @@ class ProfilePage extends StatelessWidget {
         ),
       ),
       bottomNavigationBar: BottomNavigationBar(
+
+        onTap: (index) {
+  if (index == 1) {
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (_) => const CatalogPage()),
+    );
+  }
+},
         currentIndex: 3, // indeks mulai dari 0, jadi Profil = 3
         type: BottomNavigationBarType.fixed,
         selectedItemColor: AppColors.primary,
