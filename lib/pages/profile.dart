@@ -1,9 +1,36 @@
 import 'package:flutter/material.dart';
-import '../colors.dart';
-import 'catalog.dart';
+import 'package:flutter_application_1/colors.dart';
+import 'package:flutter_application_1/pages/login.dart';
 
 class ProfilePage extends StatelessWidget {
   const ProfilePage({super.key});
+
+  void keluar(BuildContext context) {
+    showDialog(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: const Text('Logout'),
+        content: const Text('Yakin ingin keluar?'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext),
+            child: const Text('Batal'),
+          ),
+          TextButton(
+            onPressed: () {
+              // Kembali ke halaman login dan hapus semua halaman sebelumnya
+              Navigator.pushAndRemoveUntil(
+                context,
+                MaterialPageRoute(builder: (_) => const LoginPage()),
+                (route) => false,
+              );
+            },
+            child: const Text('Keluar'),
+          ),
+        ],
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -41,56 +68,13 @@ class ProfilePage extends StatelessWidget {
             ElevatedButton(
               style: ElevatedButton.styleFrom(
                 backgroundColor: AppColors.danger,
+                foregroundColor: AppColors.white,
               ),
-              onPressed: () {
-                showDialog(
-                  context: context,
-                  builder: (context) => AlertDialog(
-                    title: const Text('Logout'),
-                    content: const Text('Yakin ingin keluar?'),
-                    actions: [
-                      TextButton(
-                        onPressed: () => Navigator.pop(context),
-                        child: const Text('Batal'),
-                      ),
-                      TextButton(
-                        onPressed: () {
-                          Navigator.pop(context); // tutup dialog
-                          Navigator.pop(context); // kembali ke login
-                        },
-                        child: const Text('Keluar'),
-                      ),
-                    ],
-                  ),
-                );
-              },
+              onPressed: () => keluar(context),
               child: const Text('Logout'),
             ),
           ],
         ),
-      ),
-      bottomNavigationBar: BottomNavigationBar(
-
-        onTap: (index) {
-  if (index == 1) {
-    Navigator.push(
-      context,
-      MaterialPageRoute(builder: (_) => const CatalogPage()),
-    );
-  }
-},
-        currentIndex: 3, // indeks mulai dari 0, jadi Profil = 3
-        type: BottomNavigationBarType.fixed,
-        selectedItemColor: AppColors.primary,
-        unselectedItemColor: Colors.grey,
-        items: const [
-          BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
-          BottomNavigationBarItem(
-              icon: Icon(Icons.qr_code_scanner), label: 'Kasir'),
-          BottomNavigationBarItem(
-              icon: Icon(Icons.receipt_long), label: 'Riwayat'),
-          BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Profil'),
-        ],
       ),
     );
   }

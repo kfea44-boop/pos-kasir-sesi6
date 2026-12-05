@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 
 class AppColors {
-  static const Color primary = Color(0xFF1E88E5); // ganti dengan kode warna dari Figma
-  static const Color black = Color(0xFF212121);
-  static const Color danger = Color(0xFFE53935);
+  static const Color primary = Color(0xFF2E7D32);
+  static const Color secondary = Color(0xFFE0E0E0);
+  static const Color white = Colors.white;
+  static const Color danger = Color(0xFFD32F2F);
 }
