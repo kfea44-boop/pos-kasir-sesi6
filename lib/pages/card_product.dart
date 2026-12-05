@@ -65,7 +65,7 @@ class CardProduct extends StatelessWidget {
                 borderRadius: BorderRadius.circular(8),
               ),
             ),
-            child: const Text('Tambah'),
+           child: const Text('+ Tambah'),
           ),
         ],
       ),
